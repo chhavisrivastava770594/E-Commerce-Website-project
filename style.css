@@ -522,3 +522,18 @@ footer p {
   border-bottom: 2px solid #febd69;
   padding-bottom: 3px;
 }
+.star-fill {
+  position: relative;
+  display: inline-block;
+  color: #ccc !important;
+}
+
+.star-fill::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--w, 50%);
+  overflow: hidden;
+  color: #ffa41c !important;
+}

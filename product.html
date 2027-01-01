@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details | Cartora</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #e9edf1;
+  color: #222;
+}
+.page-header {
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  padding: 18px 22px;
+  background: #131921;
+  border-radius: 8px;
+}
+.logo {
+  color: white;
+  font-size: 28px;
+  font-weight: bold;
+  text-decoration: none;
+}
+.logo span {
+  color: #febd69;
+}
+.product-index {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+}
+.product-index h1 {
+  margin-top: 0;
+  color: #172334;
+}
+.product-index p {
+  line-height: 1.6;
+}
+.product-detail {
+  display: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+  max-width: 1100px;
+  min-height: 420px;
+  margin: 0 auto;
+  padding: 32px;
+  background: white;
+  border-radius: 8px;
+}
+.product-detail:target {
+  display: grid;
+}
+body:has(.product-detail:target) .product-index {
+  display: none;
+}
+.detail-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  background: #f7f7f7;
+  border-radius: 8px;
+}
+.detail-image img {
+  display: block;
+  width: 100%;
+  max-height: 430px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.detail-info .eyebrow {
+  color: #007185;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1.5px;
+}
+.detail-info h1 {
+  margin: 10px 0 16px;
+  color: #172334;
+  font-size: 30px;
+}
+.detail-price {
+  margin: 0 0 22px;
+  color: #b12704;
+  font-size: 27px;
+  font-weight: bold;
+}
+.detail-price del {
+  margin-left: 9px;
+  color: #777;
+  font-size: 16px;
+  font-weight: normal;
+}
+.detail-info h2 {
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+.detail-info ul {
+  margin: 0 0 24px;
+  padding-left: 22px;
+  line-height: 1.8;
+  color: #444;
+}
+.add-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 18px;
+  border: 1px solid #fcd200;
+  border-radius: 22px;
+  background: #ffd814;
+  color: #111;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+}
+.add-btn:hover {
+  background: #f7ca00;
+}
+.back-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: #007185;
+  font-weight: bold;
+  text-decoration: none;
+}
+.back-link:hover {
+  text-decoration: underline;
+}
+.cart-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0,0,0,.65);
+}
+.cart-modal:target {
+  display: flex;
+}
+.cart-modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  padding: 28px;
+  border-radius: 8px;
+  background: white;
+  text-align: center;
+}
+.cart-modal-content h2 {
+  margin-top: 0;
+}
+.cart-modal-content p {
+  color: #007600;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #333;
+  font-size: 24px;
+  text-decoration: none;
+}
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+  .product-detail {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+  }
+  .detail-image {
+    min-height: 220px;
+  }
+  .detail-image img {
+    max-height: 280px;
+  }
+  .detail-info h1 {
+    font-size: 24px;
+  }
+}
+</style>
+</head>
+<body>
+<header class="page-header">
+  <a class="logo" href="index.html">Cartora<span>.</span></a>
+</header>
+
+<main>
+  <section class="product-index">
+    <h1>Cartora Product Details</h1>
+    <p>Select a product from one of the Cartora shop pages to view its details. Use the product title or image on the shop page to open the matching detail view.</p>
+    <p><a href="index.html#deals-section">← Back to Shop</a></p>
+  </section>
+
+    <section class="product-detail" id="wireless-headphones">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=80" alt="Wireless Headphones">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Wireless Headphones</h1>
+        <p class="detail-price">₹1,499 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Wireless over-ear design for comfortable everyday listening.</li>
+          <li>Built-in microphone for hands-free calls.</li>
+          <li>Rechargeable battery for extended listening sessions.</li>
+          <li>On-ear controls for music and call management.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="electronics.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="digital-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80" alt="Digital Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Digital Watch</h1>
+        <p class="detail-price">₹1,599 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Clear digital time display for quick reading.</li>
+          <li>Lightweight design suited to everyday wear.</li>
+          <li>Adjustable strap for a comfortable fit.</li>
+          <li>Simple controls for convenient time setting.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="electronics.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="modern-laptop">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&auto=format&fit=crop&q=80" alt="Modern Laptop">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Modern Laptop</h1>
+        <p class="detail-price">₹45,999 <del>₹65,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Portable laptop design for work and study.</li>
+          <li>Large display for documents and entertainment.</li>
+          <li>Built-in keyboard and touchpad for easy navigation.</li>
+          <li>Multiple connectivity options for everyday devices.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="electronics.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="smartphone">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&auto=format&fit=crop&q=80" alt="Smartphone">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Smartphone</h1>
+        <p class="detail-price">₹12,749 <del>₹14,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Touchscreen display for apps and browsing.</li>
+          <li>Rear camera for everyday photos and videos.</li>
+          <li>Rechargeable battery for daily use.</li>
+          <li>Wireless connectivity for calls and online access.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="electronics.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="bluetooth-headset">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500&auto=format&fit=crop&q=80" alt="Bluetooth Headset">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Bluetooth Headset</h1>
+        <p class="detail-price">₹1,199 <del>₹1,499</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Bluetooth connectivity for compatible devices.</li>
+          <li>Integrated microphone for voice calls.</li>
+          <li>Compact design for convenient everyday use.</li>
+          <li>Rechargeable battery for listening on the go.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="electronics.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="wireless-mouse">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1527814050087-3793815479db?w=500&auto=format&fit=crop&q=80" alt="Wireless Mouse">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Wireless Mouse</h1>
+        <p class="detail-price">₹599 <del>₹799</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Wireless operation keeps your desk uncluttered.</li>
+          <li>Ergonomic shape for comfortable everyday use.</li>
+          <li>Responsive buttons and scroll wheel for navigation.</li>
+          <li>Compact size makes it easy to carry.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="electronics.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="sports-shoes">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=80" alt="Sports Shoes">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Sports Shoes</h1>
+        <p class="detail-price">₹1,399 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Sport-inspired design for everyday activity.</li>
+          <li>Textile upper helps provide a comfortable fit.</li>
+          <li>Cushioned footbed for daily comfort.</li>
+          <li>Textured outsole designed for reliable grip.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="fashion.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="classic-cotton-t-shirt">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&auto=format&fit=crop&q=80" alt="Classic Cotton T-Shirt">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Classic Cotton T-Shirt</h1>
+        <p class="detail-price">₹399 <del>₹499</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Soft cotton fabric for breathable comfort.</li>
+          <li>Classic crew neckline and short sleeves.</li>
+          <li>Versatile design for casual everyday outfits.</li>
+          <li>Easy-care fabric suitable for regular wear.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="fashion.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="stylish-handbag">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=500&auto=format&fit=crop&q=80" alt="Stylish Handbag">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Stylish Handbag</h1>
+        <p class="detail-price">₹1,499 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Structured silhouette for a polished look.</li>
+          <li>Main compartment for daily essentials.</li>
+          <li>Carry handles designed for convenient use.</li>
+          <li>Versatile style for casual and occasion wear.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="fashion.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="casual-fashion-outfit">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=500&auto=format&fit=crop&q=80" alt="Casual Fashion Outfit">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Casual Fashion Outfit</h1>
+        <p class="detail-price">₹1,199 <del>₹1,499</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Relaxed styling for everyday occasions.</li>
+          <li>Easy-to-coordinate look for a versatile wardrobe.</li>
+          <li>Comfort-focused design for regular wear.</li>
+          <li>Suitable for casual outings and day-to-day styling.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="fashion.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="casual-jacket">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=500&auto=format&fit=crop&q=80" alt="Casual Jacket">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Casual Jacket</h1>
+        <p class="detail-price">₹1,699 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Layer-friendly design for changing weather.</li>
+          <li>Full-front opening for easy wear.</li>
+          <li>Practical pockets for small essentials.</li>
+          <li>Pairs easily with casual everyday outfits.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="fashion.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="classic-footwear">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=500&auto=format&fit=crop&q=80" alt="Classic Footwear">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Classic Footwear</h1>
+        <p class="detail-price">₹899 <del>₹1,199</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Classic low-profile design for everyday outfits.</li>
+          <li>Comfortable footbed for regular use.</li>
+          <li>Durable-looking outer construction.</li>
+          <li>Textured outsole for everyday traction.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="fashion.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="modern-table-lamp">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=500&auto=format&fit=crop&q=80" alt="Modern Table Lamp">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Modern Table Lamp</h1>
+        <p class="detail-price">₹799 <del>₹999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Modern profile complements desks and side tables.</li>
+          <li>Provides focused ambient lighting for indoor spaces.</li>
+          <li>Compact footprint suits smaller surfaces.</li>
+          <li>Designed for convenient everyday home use.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="home.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="kitchen-essentials-set">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=500&auto=format&fit=crop&q=80" alt="Kitchen Essentials Set">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Kitchen Essentials Set</h1>
+        <p class="detail-price">₹1,499 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Useful kitchen essentials for daily food preparation.</li>
+          <li>Designed for practical home-kitchen routines.</li>
+          <li>Easy-to-organize set for convenient storage.</li>
+          <li>Suitable for everyday household use.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="home.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="home-decor-set">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500&auto=format&fit=crop&q=80" alt="Home Decor Set">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Home Decor Set</h1>
+        <p class="detail-price">₹1,699 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Coordinated decorative pieces for indoor spaces.</li>
+          <li>Adds visual interest to shelves and tabletops.</li>
+          <li>Versatile styling for living rooms or bedrooms.</li>
+          <li>Designed to complement a range of interiors.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="home.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="living-room-decor">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=500&auto=format&fit=crop&q=80" alt="Living Room Decor">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Living Room Decor</h1>
+        <p class="detail-price">₹2,399 <del>₹2,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Decor-focused design for living-room spaces.</li>
+          <li>Helps create a coordinated interior look.</li>
+          <li>Suitable for common areas and lounge spaces.</li>
+          <li>Pairs with a variety of home furnishings.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="home.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="modern-sofa">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=500&auto=format&fit=crop&q=80" alt="Modern Sofa">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Modern Sofa</h1>
+        <p class="detail-price">₹13,999 <del>₹19,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Contemporary silhouette for modern living rooms.</li>
+          <li>Generous seating area for everyday lounging.</li>
+          <li>Designed to coordinate with common home decor styles.</li>
+          <li>Suitable as a central living-room seating piece.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="home.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="study-desk">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1766245205527-7de4de05e95f?w=500&auto=format&fit=crop&q=80" alt="Study Desk">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Study Desk</h1>
+        <p class="detail-price">₹3,199 <del>₹3,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Dedicated tabletop space for study and office tasks.</li>
+          <li>Simple design suited to home workspaces.</li>
+          <li>Room for stationery and everyday desk essentials.</li>
+          <li>Designed for practical indoor use.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="home.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="classic-smart-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=80" alt="Classic Smart Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Classic Smart Watch</h1>
+        <p class="detail-price">₹1,949 <del>₹2,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Classic watch-inspired styling for daily wear.</li>
+          <li>Clear display for checking the time.</li>
+          <li>Adjustable wrist strap for a comfortable fit.</li>
+          <li>Versatile look for casual and everyday outfits.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="watches.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="digital-smart-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500&auto=format&fit=crop&q=80" alt="Digital Smart Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Digital Smart Watch</h1>
+        <p class="detail-price">₹1,599 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Digital display designed for quick time checks.</li>
+          <li>Lightweight profile for everyday use.</li>
+          <li>Adjustable strap helps provide a secure fit.</li>
+          <li>Simple watch design for daily routines.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="watches.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="fitness-smart-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500&auto=format&fit=crop&q=80" alt="Fitness Smart Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Fitness Smart Watch</h1>
+        <p class="detail-price">₹2,249 <del>₹2,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Sporty design suited to active daily routines.</li>
+          <li>Display makes time and activity information easy to view.</li>
+          <li>Comfortable wrist strap for extended wear.</li>
+          <li>Compact profile for everyday convenience.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="watches.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="classic-wrist-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=500&auto=format&fit=crop&q=80" alt="Classic Wrist Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Classic Wrist Watch</h1>
+        <p class="detail-price">₹1,699 <del>₹1,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Traditional wristwatch styling with a clean look.</li>
+          <li>Easy-to-read watch face.</li>
+          <li>Adjustable strap for a comfortable fit.</li>
+          <li>Suitable for everyday and smart-casual wear.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="watches.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="modern-smart-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&auto=format&fit=crop&q=80" alt="Modern Smart Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Modern Smart Watch</h1>
+        <p class="detail-price">₹2,099 <del>₹2,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Contemporary design for everyday technology styling.</li>
+          <li>Readable display for at-a-glance information.</li>
+          <li>Adjustable wrist strap for daily comfort.</li>
+          <li>Designed to complement casual outfits.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="watches.html">← Back to Shop</a>
+      </div>
+    </section>
+
+    <section class="product-detail" id="premium-wrist-watch">
+      <div class="detail-image">
+        <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=500&auto=format&fit=crop&q=80" alt="Premium Wrist Watch">
+      </div>
+      <div class="detail-info">
+        <p class="eyebrow">CARTORA PRODUCT DETAILS</p>
+        <h1>Premium Wrist Watch</h1>
+        <p class="detail-price">₹2,399 <del>₹2,999</del></p>
+        <h2>Product Specifications</h2>
+        <ul>
+          <li>Refined styling for a polished everyday look.</li>
+          <li>Classic watch face with clear time display.</li>
+          <li>Comfortable strap for regular wear.</li>
+          <li>Versatile accessory for casual and formal outfits.</li>
+        </ul>
+        <a class="add-btn" href="#cart-modal">Add to Cart</a>
+        <a class="back-link" href="watches.html">← Back to Shop</a>
+      </div>
+    </section>
+
+</main>
+
+<div id="cart-modal" class="cart-modal">
+  <div class="cart-modal-content">
+    <a href="#" class="modal-close" aria-label="Close">&times;</a>
+    <h2>🛒 Your Cart</h2>
+    <p>✔️ Cartora cart demo: this button opens the CSS-only cart confirmation.</p>
+    <a class="add-btn" href="index.html#deals-section">Continue Shopping</a>
+  </div>
+</div>
+</body>
+</html>
