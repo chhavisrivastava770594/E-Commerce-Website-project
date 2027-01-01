@@ -12,13 +12,20 @@
   <div class="top-nav">
     <a class="logo" href="index.html">Cartora<span>.</span></a>
     <div class="delivery">Deliver to<br><strong>India</strong></div>
-    <form class="search" action="index.html#deals-section">
-      <input type="search" placeholder="Search Cartora">
+    <form class="search" action="electronics.html">
+      <input type="search" list="cartora-items" placeholder="Search Cartora">
+      <datalist id="cartora-items">
+        <option value="Wireless Headphones">
+        <option value="Smartwatches">
+        <option value="Sports Shoes">
+        <option value="Modern Sofa">
+        <option value="Laptop">
+      </datalist>
       <button type="submit">Search</button>
     </form>
-    <a class="nav-account" href="index.html">Hello, Sign in<br><strong>Account</strong></a>
-    <a class="nav-account" href="index.html#deals-section">Returns<br><strong>& Orders</strong></a>
-    <a class="cart" href="#deals-section">🛒 Cart</a>
+    <a class="nav-account" href="#login-modal">Hello, Sign in<br><strong>Account</strong></a>
+    <a class="nav-account" href="#login-modal">Returns<br><strong>& Orders</strong></a>
+    <a class="cart" href="#cart-modal">🛒 Cart</a>
   </div>
 
   <nav class="bottom-nav">
@@ -134,6 +141,27 @@
   <p>Shop Everything, Simply.</p>
   <p>© 2027 Cartora. All Rights Reserved.</p>
 </footer>
+<div id="login-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="modal-close">&times;</a>
+    <h2>Sign-In</h2>
+    <form action="#">
+      <label>Email or Mobile</label>
+      <input type="text" required placeholder="Enter email">
+      <label>Password</label>
+      <input type="password" required placeholder="Enter password">
+      <button type="submit" class="add-btn">Continue</button>
+    </form>
+  </div>
+</div>
 
+<div id="cart-modal" class="modal">
+  <div class="modal-content">
+    <a href="#" class="modal-close">&times;</a>
+    <h2>🛒 Your Cart</h2>
+    <p style="margin: 15px 0; color: #007600; font-weight: bold;">✔️ Item added to your Cartora cart!</p>
+    <a href="#" class="add-btn">Continue Shopping</a>
+  </div>
+</div>
 </body>
 </html>
